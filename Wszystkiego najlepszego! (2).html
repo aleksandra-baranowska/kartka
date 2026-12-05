@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wszystkiego najlepszego!</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@600;800&display=swap">
+<style>
+:root{
+  --bg:#fff4fb; --ink:#2a1245; --pink:#ff3d9a; --yellow:#ffd23f; --cyan:#19c7d6; --violet:#7b3cff; --card:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#1b0b33; --ink:#fff4fb; --card:#2c1650;}
+}
+:root[data-theme="dark"]{--bg:#1b0b33; --ink:#fff4fb; --card:#2c1650;}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;font-weight:600;line-height:1.55;overflow-x:hidden;min-height:100vh}
+#confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+main{position:relative;max-width:720px;margin:0 auto;padding:32px 20px 64px;text-align:center}
+.hero{padding:40px 0 24px;position:relative}
+.small{font-size:1.1rem;margin:0 0 4px}
+h1{font-family:"Bagel Fat One","Arial Black",system-ui,sans-serif;font-weight:400;font-size:clamp(3.6rem,19vw,8rem);line-height:.95;margin:0;letter-spacing:.01em;
+  color:var(--pink);text-shadow:4px 4px 0 var(--yellow),8px 8px 0 var(--cyan);transform:rotate(-3deg);display:inline-block}
+.dedication{font-family:"Bagel Fat One","Arial Black",sans-serif;font-size:clamp(1.5rem,6vw,2.3rem);margin:36px 0 8px;color:var(--violet)}
+:root[data-theme="dark"] .dedication{color:var(--yellow)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dedication{color:var(--yellow)}}
+.balloons{display:flex;justify-content:center;gap:14px;margin:28px 0 8px}
+.balloon{width:46px;height:58px;border-radius:50% 50% 48% 48%;position:relative;animation:float 3s ease-in-out infinite}
+.balloon::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:34px;background:currentColor;opacity:.45}
+.balloon:nth-child(1){background:var(--pink);color:var(--pink)}
+.balloon:nth-child(2){background:var(--yellow);color:var(--yellow);animation-delay:.4s}
+.balloon:nth-child(3){background:var(--cyan);color:var(--cyan);animation-delay:.8s}
+.balloon:nth-child(4){background:var(--violet);color:var(--violet);animation-delay:1.2s}
+@keyframes float{50%{transform:translateY(-14px)}}
+.btn{display:inline-block;font:inherit;font-weight:800;font-size:1.1rem;border:3px solid var(--ink);border-radius:999px;padding:14px 28px;cursor:pointer;text-decoration:none;
+  color:#2a1245;background:var(--yellow);box-shadow:5px 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--ink)}
+.btn:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.btn:focus-visible,a:focus-visible{outline:4px solid var(--cyan);outline-offset:3px}
+.btn.alt{background:var(--cyan)}
+.btn.pink{background:var(--pink);color:#fff}
+#gift{display:none;margin-top:40px;text-align:left}
+#gift.open{display:block;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+.card{background:var(--card);border:3px solid var(--ink);border-radius:28px;padding:28px 24px;box-shadow:8px 8px 0 var(--violet)}
+.card h2{font-family:"Bagel Fat One","Arial Black",sans-serif;font-weight:400;font-size:clamp(1.8rem,7vw,2.6rem);line-height:1.05;margin:0 0 12px;color:var(--pink)}
+.card p{margin:0 0 16px;max-width:60ch}
+.row{display:flex;flex-wrap:wrap;gap:14px;margin-top:8px}
+.idea{margin-top:28px;padding:20px;border:3px dashed var(--cyan);border-radius:22px}
+.idea h3{margin:0 0 8px;font-size:1.3rem}
+footer{margin-top:44px;font-size:.95rem;opacity:.8;text-align:center}
+@media (prefers-reduced-motion:reduce){.balloon,#gift.open{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<main>
+  <section class="hero">
+    <h1>Hura!</h1>
+    <div class="balloons" aria-hidden="true"><span class="balloon"></span><span class="balloon"></span><span class="balloon"></span><span class="balloon"></span></div>
+    <p class="dedication">Wszystkiego najlepszego!</p>
+    <p>Mam dla Ciebie niespodziankę. Kliknij i zobacz, co jest w środku.</p>
+    <button class="btn" id="open" type="button" aria-controls="gift" aria-expanded="false">Otwórz prezent 🎁</button>
+  </section>
+
+  <section id="gift" aria-live="polite">
+    <div class="card">
+      <h2>Karta podarunkowa Booksy</h2>
+      <div class="row">
+        <a class="btn pink" href="https://drive.google.com/file/d/1XepjFsQWFujfhuKJ6m5IPp1IBGcDA5UQ/view?usp=sharing" target="_blank" rel="noopener noreferrer">Otwórz kartę</a>
+      </div>
+      <div class="idea">
+        <h3>Pomysł na wykorzystanie: sauna na Chomiczówce, 90 min na wyłączność dla dwojga 🔥</h3>
+        <a class="btn alt" href="https://booksy.com/pl-pl/331899_fajna-sauna-warszawa_spa-i-wellness_3_warszawa" target="_blank" rel="noopener">Zobacz saunę na Booksy</a>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:28px"><button class="btn" id="again" type="button">Jeszcze więcej konfetti 🎉</button></p>
+  </section>
+
+  <footer>Sto lat! 🥳</footer>
+</main>
+
+<script>
+(function(){
+  var cv=document.getElementById('confetti'),ctx=cv.getContext('2d'),parts=[],running=false;
+  var colors=['#ff3d9a','#ffd23f','#19c7d6','#7b3cff','#ff7a3d'];
+  function size(){cv.width=innerWidth;cv.height=innerHeight}
+  size();addEventListener('resize',size);
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function burst(n){
+    if(reduce)return;
+    for(var i=0;i<n;i++){
+      parts.push({x:Math.random()*cv.width,y:-10-Math.random()*cv.height*.4,
+        vx:(Math.random()-.5)*3,vy:2+Math.random()*4,w:6+Math.random()*8,h:4+Math.random()*6,
+        r:Math.random()*6.28,vr:(Math.random()-.5)*.3,c:colors[i%colors.length]});
+    }
+    if(!running){running=true;requestAnimationFrame(tick)}
+  }
+  function tick(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    parts=parts.filter(function(p){return p.y<cv.height+20});
+    parts.forEach(function(p){
+      p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();
+    });
+    if(parts.length){requestAnimationFrame(tick)}else{running=false}
+  }
+  var gift=document.getElementById('gift'),btn=document.getElementById('open');
+  btn.addEventListener('click',function(){
+    gift.classList.add('open');btn.setAttribute('aria-expanded','true');btn.style.display='none';
+    burst(220);
+    gift.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  });
+  document.getElementById('again').addEventListener('click',function(){burst(220)});
+  setTimeout(function(){burst(80)},400);
+})();
+</script>
+</body>
+</html>
